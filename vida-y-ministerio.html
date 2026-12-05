@@ -9,10 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
+    /* ===== Colores y medidas ===== */
     :root{
       --bg:#f6f4ef;
-      --paper:#ffffff;
-      --paper-2:#fbfaf7;
       --text:#171717;
       --muted:#6f6f6f;
       --line:rgba(0,0,0,.10);
@@ -59,6 +58,7 @@
       margin:0 auto;
     }
 
+    /* ===== Encabezado ===== */
     header{
       text-align:center;
       margin-bottom:1rem;
@@ -79,6 +79,7 @@
       font-size:.95rem;
     }
 
+    /* ===== Controles ===== */
     .controls{
       display:flex;
       flex-wrap:wrap;
@@ -116,7 +117,7 @@
       width:100%;
       border-radius:999px;
       padding:.56rem .95rem;
-      border:1px solid rgba(0,0,0,.10);
+      border:1px solid var(--line);
       background:#fff;
       color:var(--text);
       font-size:.92rem;
@@ -126,7 +127,7 @@
 
     .toggle-btn{
       border-radius:999px;
-      border:1px solid rgba(0,0,0,.10);
+      border:1px solid var(--line);
       background:#fff;
       color:var(--muted);
       font-size:.78rem;
@@ -160,7 +161,7 @@
     .view-tabs{
       display:inline-flex;
       border-radius:999px;
-      border:1px solid rgba(0,0,0,.10);
+      border:1px solid var(--line);
       background:#fff;
       overflow:hidden;
       max-width:100%;
@@ -182,6 +183,7 @@
       color:#fff;
     }
 
+    /* ===== Contenedor ===== */
     .shell{
       background:linear-gradient(180deg, #fffefb, #ffffff);
       border-radius:var(--radius-xl);
@@ -229,7 +231,7 @@
       color:var(--jw-gray);
       padding:.26rem .92rem;
       border-radius:999px;
-      border:1px solid rgba(0,0,0,.10);
+      border:1px solid var(--line);
       background:#fff;
       font-weight:700;
     }
@@ -252,6 +254,7 @@
       width:100%;
     }
 
+    /* ===== Tarjeta de semana ===== */
     .week-card{
       background:linear-gradient(180deg, #ffffff, #fcfcfa);
       border-radius:var(--radius-lg);
@@ -304,7 +307,7 @@
       padding:.28rem .82rem;
       border-radius:999px;
       background:#f7f7f7;
-      border:1px solid rgba(0,0,0,.10);
+      border:1px solid var(--line);
       font-size:.76rem;
       color:var(--muted);
       font-weight:700;
@@ -337,7 +340,6 @@
       font-size:clamp(.96rem, 2vw, 1.08rem);
       padding:10px 16px 8px;
       word-break:break-word;
-      cursor:pointer;
     }
 
     .meeting-link::before{
@@ -352,6 +354,7 @@
       padding:4px 0 10px;
     }
 
+    /* ===== Bloques de colores ===== */
     .block{
       margin-top:8px;
       border-top:1px solid #f0f0f0;
@@ -385,8 +388,9 @@
 
     .block-title.gray{ background:linear-gradient(180deg, #585858, var(--jw-gray)); }
     .block-title.gold{ background:linear-gradient(180deg, #d4a600, var(--jw-gold)); }
-    .block-title.red{ background:linear-gradient(180deg, #c50000, var(--jw-red)); }
+    .block-title.red { background:linear-gradient(180deg, #c50000, var(--jw-red)); }
 
+    /* ===== Filas del programa ===== */
     .program-row{
       display:grid;
       grid-template-columns:minmax(0, 1.35fr) minmax(150px, .8fr);
@@ -414,7 +418,6 @@
       display:flex;
       flex-direction:column;
       gap:5px;
-      align-self:start;
       box-shadow:0 6px 18px rgba(0,0,0,.04);
       width:100%;
     }
@@ -423,8 +426,6 @@
       display:flex;
       flex-direction:column;
       gap:3px;
-      margin:0;
-      padding:0;
     }
 
     .assign-group.compact{ gap:0; }
@@ -432,7 +433,6 @@
     .assign-line{
       line-height:1.08;
       word-break:break-word;
-      margin:0;
       padding:2px 0;
     }
 
@@ -470,55 +470,43 @@
       border-bottom:1px solid rgba(0,0,0,.03);
     }
 
-    .load-more-wrap{
-      display:flex;
-      justify-content:center;
-      padding:10px 0 0;
-    }
-
-    .load-more{
-      border:none;
-      background:#111;
-      color:#fff;
-      border-radius:999px;
-      padding:12px 18px;
-      font-size:1rem;
-      font-weight:700;
-      cursor:pointer;
-      box-shadow:0 10px 20px rgba(0,0,0,.08);
-      transition:.18s ease;
-    }
-
+    /* ===== Mensajes ===== */
     .empty-msg{
       font-size:.95rem;
       color:var(--muted);
       padding-top:.5rem;
     }
 
+    /* ===== Letra grande ===== */
     body.modo-texto-grande .week-title{ font-size:clamp(1.34rem, 4vw, 2.08rem); }
-    body.modo-texto-grande .left-col{ font-size:clamp(1rem, 2.2vw, 1.14rem); }
+    body.modo-texto-grande .left-col,
+    body.modo-texto-grande .simple-line{ font-size:clamp(1rem, 2.2vw, 1.14rem); }
     body.modo-texto-grande .assign-name{ font-size:clamp(.9rem, 3.1vw, .98rem); }
     body.modo-texto-grande .assign-role{ font-size:.72rem; }
 
+    /* ===== Más contraste (antes el botón no hacía nada) ===== */
+    body.modo-alto-contraste{ --muted:#333; --line:rgba(0,0,0,.35); }
+    body.modo-alto-contraste .assign-role{ color:#333; }
+    body.modo-alto-contraste .assign-name,
+    body.modo-alto-contraste .left-col,
+    body.modo-alto-contraste .simple-line{ color:#000; }
+    body.modo-alto-contraste .right-col{ border-left-color:#555; background:#fff; }
+    body.modo-alto-contraste .meeting-link{ color:#6b0022; }
+
+    /* ===== Celular ===== */
     @media (max-width: 900px){
-      body{
-        padding:.9rem .65rem 1rem;
-      }
+      body{ padding:.9rem .65rem 1rem; }
     }
 
     @media (max-width: 640px){
-      body{
-        padding:.75rem .35rem 1rem;
-      }
+      body{ padding:.75rem .35rem 1rem; }
 
       header h1{
         font-size:1.55rem;
         line-height:1.16;
       }
 
-      .shell-inner{
-        padding:1rem .8rem .9rem;
-      }
+      .shell-inner{ padding:1rem .8rem .9rem; }
 
       .weeks{
         max-height:none;
@@ -528,10 +516,6 @@
       .controls{
         flex-direction:column;
         align-items:stretch;
-      }
-
-      .controls-right{
-        justify-content:flex-start;
       }
 
       .section-head{
@@ -553,9 +537,7 @@
         padding-right:12px;
       }
 
-      .right-col{
-        padding-left:8px;
-      }
+      .right-col{ padding-left:8px; }
     }
   </style>
 </head>
@@ -576,9 +558,9 @@
 
       <div class="controls-right">
         <div class="view-tabs" aria-label="Ver">
-          <button class="view-tab active" data-view="mes" id="tab-mes">Mes</button>
-          <button class="view-tab" data-view="semana" id="tab-semana">Semana</button>
-          <button class="view-tab" data-view="hoy" id="tab-hoy">Hoy</button>
+          <button class="view-tab active" data-view="mes">Mes</button>
+          <button class="view-tab" data-view="semana">Semana</button>
+          <button class="view-tab" data-view="hoy">Hoy</button>
         </div>
 
         <button class="toggle-btn" id="btn-texto-grande"><span class="toggle-dot"></span>Letra grande</button>
@@ -597,31 +579,34 @@
 
         <div id="weeks" class="weeks"></div>
 
-        <div class="load-more-wrap">
-          <button id="loadMoreBtn" class="load-more" style="display:none;">Ver más semanas</button>
-        </div>
       </div>
     </section>
   </main>
 
   <script>
+    /* ===== Configuración ===== */
     const SHEET_ID = "184BIXu7VDAOyGTGEj1RvjyNE6MH05tmV_XLzQThUaoo";
     const GID = "334102173";
-    const INITIAL_WEEKS = 3;
-    const DIRECT_ZOOM_LINK = "https://us02web.zoom.us/j/87811088916?pwd=L1FTWDdQa203M2RHQi9iZjJBb1NnUT09";
+    const ZOOM_LINK = "https://us02web.zoom.us/j/87811088916?pwd=L1FTWDdQa203M2RHQi9iZjJBb1NnUT09";
+
+    const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio",
+                   "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+    const MES_INDICE = {
+      enero:0, febrero:1, marzo:2, abril:3, mayo:4, junio:5, julio:6, agosto:7,
+      septiembre:8, setiembre:8, octubre:9, noviembre:10, diciembre:11
+    };
+    const DIA_INDICE = { domingo:0, lunes:1, martes:2, miercoles:3, jueves:4, viernes:5, sabado:6 };
 
     const weeksEl = document.getElementById("weeks");
-    const countResumenEl = document.getElementById("count-resumen");
-    const viewMessageEl = document.getElementById("view-message");
-    const monthYearSelect = document.getElementById("monthYearSelect");
-    const loadMoreBtn = document.getElementById("loadMoreBtn");
+    const countEl = document.getElementById("count-resumen");
+    const messageEl = document.getElementById("view-message");
+    const monthSelect = document.getElementById("monthYearSelect");
 
     let allWeeks = [];
-    let filteredWeeks = [];
-    let visibleWeeks = INITIAL_WEEKS;
-    let mesAnioActual = null;
+    let mesActual = null;   // { year, month }
     let modoVista = "mes";
 
+    /* ===== Utilidades de texto ===== */
     function escapeHtml(value) {
       return String(value ?? "")
         .replace(/&/g, "&amp;")
@@ -636,571 +621,376 @@
       return String(value).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
     }
 
-    function getCell(row, index) {
-      return row?.c?.[index]?.v != null ? cleanText(row.c[index].v) : "";
+    function normalizar(str) {
+      return (str || "").toString().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     }
 
-    function splitLinesRaw(value) {
-      if (!value) return [];
-      return String(value).split(/\n+/).map(cleanText).filter(Boolean);
+    function contiene(text, ...palabras) {
+      const t = normalizar(text);
+      return palabras.some(p => t.includes(p));
     }
 
-    function normalizarTexto(str) {
-      return (str || "")
-        .toString()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
+    function getCell(row, i) {
+      return row?.c?.[i]?.v != null ? cleanText(row.c[i].v) : "";
     }
 
-    function soloFecha(date) {
-      return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    /* ===== Fechas ===== */
+    function soloFecha(d) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
 
-    function esHoyDate(fecha) {
-      const hoy = soloFecha(new Date());
-      const f = soloFecha(fecha);
-      return f.getTime() === hoy.getTime();
+    function hoy() {
+      return soloFecha(new Date());
     }
 
-    function obtenerMesAnioKey(date) {
-      const meses = [
-        "Enero","Febrero","Marzo","Abril","Mayo","Junio",
-        "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"
-      ];
-      return {
-        label: meses[date.getMonth()] + " " + date.getFullYear(),
-        month: date.getMonth(),
-        year: date.getFullYear(),
-      };
+    function esHoy(fecha) {
+      return soloFecha(fecha).getTime() === hoy().getTime();
     }
 
-    function mismoMesAnio(date, year, month) {
-      return date && date.getFullYear() === year && date.getMonth() === month;
+    function claveMes(date) {
+      return { year: date.getFullYear(), month: date.getMonth() };
     }
 
-    function parseFechaFromTitle(text) {
-      const limpio = normalizarTexto(text);
-      const match = limpio.match(/(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(\d{1,2})\s+de\s+([a-z]+)(?:\s+de\s+(\d{4}))?/i);
-      if (!match) return null;
-
-      const day = parseInt(match[2], 10);
-      const monthName = match[3];
-      const year = match[4] ? parseInt(match[4], 10) : new Date().getFullYear();
-
-      const meses = {
-        enero:0, febrero:1, marzo:2, abril:3, mayo:4, junio:5,
-        julio:6, agosto:7, septiembre:8, setiembre:8, octubre:9,
-        noviembre:10, diciembre:11
-      };
-
-      const month = meses[monthName];
-      if (month == null) return null;
-
-      return new Date(year, month, day);
+    function mismoMes(date, m) {
+      return date.getFullYear() === m.year && date.getMonth() === m.month;
     }
 
-    function isWeekTitle(text) {
-      return /^(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\s/i.test(text);
+    // "Viernes 1 de Enero | ..." → fecha. Si el título no trae año,
+    // se usa el año en que ese día de la semana coincide (el más cercano a hoy).
+    function parseFecha(titulo) {
+      const m = normalizar(titulo).match(
+        /(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s+(\d{1,2})\s+de\s+([a-z]+)(?:\s+de\s+(\d{4}))?/
+      );
+      if (!m) return null;
+
+      const dia = parseInt(m[2], 10);
+      const mes = MES_INDICE[m[3]];
+      if (mes == null) return null;
+
+      if (m[4]) return new Date(parseInt(m[4], 10), mes, dia);
+
+      const ref = hoy();
+      const base = ref.getFullYear();
+      const candidatos = [base - 1, base, base + 1]
+        .map(y => new Date(y, mes, dia))
+        .filter(d => d.getMonth() === mes);
+      const coinciden = candidatos.filter(d => d.getDay() === DIA_INDICE[m[1]]);
+      const lista = coinciden.length ? coinciden : candidatos;
+      if (!lista.length) return null;
+
+      return lista.sort((a, b) => Math.abs(a - ref) - Math.abs(b - ref))[0];
     }
 
-    function isMeetingId(text) {
+    /* ===== Lectura de la hoja ===== */
+    function esTituloSemana(text) {
+      return /^(lunes|martes|miercoles|jueves|viernes|sabado|domingo)\s/.test(normalizar(text));
+    }
+
+    function esIdReunion(text) {
       return /^ID de reunión:/i.test(text);
     }
 
-    function detectSection(text) {
+    function detectarSeccion(text) {
       const t = text.toUpperCase();
-      if (t.includes("TESOROS DE LA BIBLIA")) return { label: text, color: "gray" };
-      if (t.includes("SEAMOS MEJORES MAESTROS")) return { label: text, color: "gold" };
-      if (t.includes("NUESTRA VIDA CRISTIANA")) return { label: text, color: "red" };
+      if (t.includes("TESOROS DE LA BIBLIA")) return "gray";
+      if (t.includes("SEAMOS MEJORES MAESTROS")) return "gold";
+      if (t.includes("NUESTRA VIDA CRISTIANA")) return "red";
       return null;
     }
 
-    function parseSingleRoleLine(text) {
-      if (!text) return null;
-      const match = text.match(/^(Presidente|Oración|Oracion|Conductor|Estudiante|Ayudante|Lector)\s*:?\s*(.+)$/i);
-      if (!match) return null;
-
-      return {
-        role: cleanText(match[1]).replace(/:$/, ""),
-        name: cleanText(match[2])
-      };
+    function parseRol(text) {
+      const m = (text || "").match(/^(Presidente|Oración|Oracion|Conductor|Estudiante|Ayudante|Lector)\s*:?\s*(.+)$/i);
+      return m ? { role: cleanText(m[1]), name: cleanText(m[2]) } : null;
     }
 
-    function splitRightLines(colB, colC) {
-      const leftLines = splitLinesRaw(colB);
-      const rightLines = splitLinesRaw(colC);
-      const max = Math.max(leftLines.length, rightLines.length);
+    function splitLines(value) {
+      return value ? String(value).split(/\n+/).map(cleanText).filter(Boolean) : [];
+    }
+
+    // Une columna B (rol) con columna C (nombre)
+    function asignaciones(colB, colC) {
+      const roles = splitLines(colB);
+      const nombres = splitLines(colC);
       const result = [];
 
-      for (let i = 0; i < max; i++) {
-        const a = leftLines[i] || "";
-        const b = rightLines[i] || "";
-
-        if (!a && !b) continue;
-
-        if (a && b) {
-          result.push({ role: a.replace(/:$/, ""), name: b });
-        } else if (a) {
-          const parsed = parseSingleRoleLine(a);
-          if (parsed) result.push(parsed);
-          else result.push({ role: "", name: a });
-        } else {
-          const parsed = parseSingleRoleLine(b);
-          if (parsed) result.push(parsed);
-          else result.push({ role: "", name: b });
-        }
+      for (let i = 0; i < Math.max(roles.length, nombres.length); i++) {
+        const a = roles[i] || "";
+        const b = nombres[i] || "";
+        if (a && b) result.push({ role: a.replace(/:$/, ""), name: b });
+        else if (a || b) result.push(parseRol(a || b) || { role: "", name: a || b });
       }
-
       return result;
-    }
-
-    function buildItem(colA, colB, colC) {
-      return {
-        left: colA,
-        rightLines: splitRightLines(colB, colC)
-      };
-    }
-
-    function getLastItem(targetList) {
-      if (!targetList || !targetList.length) return null;
-      return targetList[targetList.length - 1];
-    }
-
-    function pushAssignmentToPrevious(currentWeek, currentSection, parsedLine) {
-      const targetList = currentSection ? currentSection.items : currentWeek.intro;
-      const lastItem = getLastItem(targetList);
-
-      if (lastItem) {
-        lastItem.rightLines = lastItem.rightLines || [];
-        lastItem.rightLines.push(parsedLine);
-        return true;
-      }
-      return false;
     }
 
     function parseWeeks(rows) {
       const weeks = [];
-      let currentWeek = null;
-      let currentSection = null;
+      let week = null;
+      let section = null;
+
+      const listaActual = () => (section ? section.items : week.intro);
+      const ultimoItem = () => listaActual()[listaActual().length - 1] || null;
 
       for (const row of rows) {
         const colA = getCell(row, 0);
         const colB = getCell(row, 1);
         const colC = getCell(row, 2);
-
         if (!colA && !colB && !colC) continue;
 
-        if (isWeekTitle(colA)) {
-          if (currentWeek) weeks.push(currentWeek);
+        // Nueva semana
+        if (esTituloSemana(colA)) {
+          week = { title: colA, fecha: parseFecha(colA), meetingId: "", intro: [], sections: [] };
+          weeks.push(week);
+          section = null;
+          continue;
+        }
+        if (!week) continue;
 
-          const fecha = parseFechaFromTitle(colA);
-
-          currentWeek = {
-            title: colA,
-            fecha,
-            meetingId: "",
-            intro: [],
-            sections: []
-          };
-
-          currentSection = null;
+        // ID de Zoom
+        if (esIdReunion(colA)) {
+          week.meetingId = colA;
           continue;
         }
 
-        if (!currentWeek) continue;
-
-        if (isMeetingId(colA)) {
-          currentWeek.meetingId = colA;
+        // Encabezado de sección (gris / amarillo / rojo)
+        const color = detectarSeccion(colA);
+        if (color) {
+          section = { title: colA, color, items: [] };
+          week.sections.push(section);
           continue;
         }
 
-        const section = detectSection(colA);
-        if (section) {
-          currentSection = {
-            title: section.label,
-            color: section.color,
-            items: []
-          };
-          currentWeek.sections.push(currentSection);
+        const ultimo = ultimoItem();
+
+        // Fila con solo "Rol: Nombre" en la columna A → va al punto anterior
+        const rolEnA = !colB && !colC ? parseRol(colA) : null;
+        if (rolEnA && ultimo) {
+          ultimo.rightLines.push(rolEnA);
           continue;
         }
 
-        const roleOnlyA = parseSingleRoleLine(colA);
-        const rowHasOnlyRoleInA = !!roleOnlyA && !colB && !colC;
+        const lineas = asignaciones(colB, colC);
 
-        if (rowHasOnlyRoleInA) {
-          if (pushAssignmentToPrevious(currentWeek, currentSection, roleOnlyA)) continue;
+        // Fila sin texto en A (ej. "Ayudante", "Oración") → va al punto anterior
+        if (!colA) {
+          if (ultimo && lineas.length) ultimo.rightLines.push(...lineas);
+          continue;
         }
 
-        const rowHasOnlyRightSide = !colA && (colB || colC);
-        if (rowHasOnlyRightSide) {
-          const extraLines = splitRightLines(colB, colC);
-          const targetList = currentSection ? currentSection.items : currentWeek.intro;
-          const lastItem = getLastItem(targetList);
-
-          if (lastItem && extraLines.length) {
-            lastItem.rightLines = (lastItem.rightLines || []).concat(extraLines);
-            continue;
-          }
-        }
-
-        const item = buildItem(colA, colB, colC);
-
-        if (!item.left && item.rightLines.length) {
-          const targetList = currentSection ? currentSection.items : currentWeek.intro;
-          const lastItem = getLastItem(targetList);
-          if (lastItem) {
-            lastItem.rightLines = (lastItem.rightLines || []).concat(item.rightLines);
-            continue;
-          }
-        }
-
-        if (currentSection) currentSection.items.push(item);
-        else currentWeek.intro.push(item);
+        listaActual().push({ left: colA, rightLines: lineas });
       }
 
-      if (currentWeek) weeks.push(currentWeek);
       return weeks.filter(w => w.fecha instanceof Date && !isNaN(w.fecha));
     }
 
-    function isSeamosItem(text) {
-      const t = (text || "").toUpperCase();
-      return t.includes("EMPIECE CONVERSACIONES")
-        || t.includes("HAGA REVISITAS")
-        || t.includes("ESCENIFICACIÓN")
-        || t.includes("ESCENIFICACION")
-        || t.includes("PREDICACIÓN INFORMAL")
-        || t.includes("PREDICACION INFORMAL")
-        || t.includes("DE CASA EN CASA");
-    }
+    /* ===== Agrupar asignaciones (ej. Estudiante + Ayudante juntos) ===== */
+    function agrupar(item) {
+      const lines = item.rightLines;
+      let pareja = null;
 
-    function isEstudioCongregacion(text) {
-      const t = (text || "").toUpperCase();
-      return t.includes("ESTUDIO BÍBLICO DE LA CONGREGACIÓN")
-        || t.includes("ESTUDIO BIBLICO DE LA CONGREGACION");
-    }
-
-    function isIntroSongPrayer(text) {
-      const t = (text || "").toUpperCase();
-      return t.includes("CANCIÓN") || t.includes("CANCION");
-    }
-
-    function groupAssignments(item) {
-      const lines = item.rightLines || [];
-      if (!lines.length) return [];
-      const left = item.left || "";
-      const groups = [];
-
-      if (isSeamosItem(left)) {
-        const estudiante = lines.find(x => (x.role || "").toUpperCase().includes("ESTUDIANTE"));
-        const ayudante = lines.find(x => (x.role || "").toUpperCase().includes("AYUDANTE"));
-        const rest = lines.filter(x => x !== estudiante && x !== ayudante);
-
-        if (estudiante || ayudante) groups.push({ compact: true, lines: [estudiante, ayudante].filter(Boolean) });
-        rest.forEach(x => groups.push({ compact: false, lines: [x] }));
-        return groups;
+      if (contiene(item.left, "empiece conversaciones", "haga revisitas", "escenificacion", "predicacion informal", "de casa en casa")) {
+        pareja = ["estudiante", "ayudante"];
+      } else if (contiene(item.left, "estudio biblico de la congregacion")) {
+        pareja = ["conductor", "lector"];
+      } else if (contiene(item.left, "cancion")) {
+        pareja = ["presidente", "oracion"];
       }
 
-      if (isEstudioCongregacion(left)) {
-        const conductor = lines.find(x => (x.role || "").toUpperCase().includes("CONDUCTOR"));
-        const lector = lines.find(x => (x.role || "").toUpperCase().includes("LECTOR"));
-        const rest = lines.filter(x => x !== conductor && x !== lector);
+      if (!pareja) return lines.map(x => ({ compact: false, lines: [x] }));
 
-        if (conductor || lector) groups.push({ compact: true, lines: [conductor, lector].filter(Boolean) });
-        rest.forEach(x => groups.push({ compact: false, lines: [x] }));
-        return groups;
-      }
+      const juntos = pareja
+        .map(rol => lines.find(x => contiene(x.role, rol)))
+        .filter(Boolean);
+      const resto = lines.filter(x => !juntos.includes(x));
 
-      if (isIntroSongPrayer(left)) {
-        const presidente = lines.find(x => (x.role || "").toUpperCase().includes("PRESIDENTE"));
-        const oracion = lines.find(x => {
-          const r = (x.role || "").toUpperCase();
-          return r.includes("ORACIÓN") || r.includes("ORACION");
-        });
-        const rest = lines.filter(x => x !== presidente && x !== oracion);
-
-        if (presidente || oracion) groups.push({ compact: true, lines: [presidente, oracion].filter(Boolean) });
-        rest.forEach(x => groups.push({ compact: false, lines: [x] }));
-        return groups;
-      }
-
-      return lines.map(x => ({ compact: false, lines: [x] }));
+      const groups = juntos.length ? [{ compact: true, lines: juntos }] : [];
+      resto.forEach(x => groups.push({ compact: false, lines: [x] }));
+      return groups;
     }
 
-    function renderRightCol(item) {
-      const groups = groupAssignments(item);
-      if (!groups.length) return "";
-
-      return `
-        <div class="right-col">
-          ${groups.map(group => `
-            <div class="assign-group ${group.compact ? "compact" : ""}">
-              ${group.lines.map(line => `
-                <div class="assign-line">
-                  ${line.role ? `<span class="assign-role">${escapeHtml(line.role)}</span>` : ""}
-                  <span class="assign-name">${escapeHtml(line.name)}</span>
-                </div>
-              `).join("")}
-            </div>
-          `).join("")}
-        </div>
-      `;
-    }
-
+    /* ===== Dibujar ===== */
     function renderItem(item) {
-      const hasRight = item.rightLines && item.rightLines.length > 0;
-      if (!hasRight) {
+      if (!item.rightLines.length) {
         return `<div class="simple-line">${escapeHtml(item.left)}</div>`;
       }
+
+      const grupos = agrupar(item).map(g => `
+        <div class="assign-group ${g.compact ? "compact" : ""}">
+          ${g.lines.map(l => `
+            <div class="assign-line">
+              ${l.role ? `<span class="assign-role">${escapeHtml(l.role)}</span>` : ""}
+              <span class="assign-name">${escapeHtml(l.name)}</span>
+            </div>`).join("")}
+        </div>`).join("");
 
       return `
         <div class="program-row">
           <div class="left-col">${escapeHtml(item.left)}</div>
-          ${renderRightCol(item)}
-        </div>
-      `;
+          <div class="right-col">${grupos}</div>
+        </div>`;
     }
 
-    function renderMeetingLink(meetingText) {
+    function renderWeek(week, destacada) {
       return `
-        <a
-          href="${DIRECT_ZOOM_LINK}"
-          class="meeting-link"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          ${escapeHtml(meetingText)}
-        </a>
-      `;
-    }
-
-    function renderWeek(week, isFeatured = false) {
-      const esHoy = esHoyDate(week.fecha);
-
-      return `
-        <article class="week-card ${isFeatured ? "destacada" : ""}">
+        <article class="week-card ${destacada ? "destacada" : ""}">
           <div class="week-title">${escapeHtml(week.title)}</div>
 
           <div class="week-meta">
-            <div class="badge">
-              <span class="badge-dot"></span>
-              <span>${isFeatured ? "Siguiente reunión" : "Programa"}</span>
-            </div>
-            ${esHoy ? `
-              <div class="badge badge-hoy">
-                <span class="badge-dot"></span>
-                <span>Hoy</span>
-              </div>
-            ` : ""}
+            <div class="badge"><span class="badge-dot"></span><span>${destacada ? "Siguiente reunión" : "Programa"}</span></div>
+            ${esHoy(week.fecha) ? `<div class="badge badge-hoy"><span class="badge-dot"></span><span>Hoy</span></div>` : ""}
           </div>
 
-          ${week.meetingId ? renderMeetingLink(week.meetingId) : ""}
+          ${week.meetingId ? `
+            <a href="${ZOOM_LINK}" class="meeting-link" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(week.meetingId)}
+            </a>` : ""}
 
-          <div class="intro-wrap">
-            ${week.intro.map(renderItem).join("")}
-          </div>
+          <div class="intro-wrap">${week.intro.map(renderItem).join("")}</div>
 
-          ${week.sections.map(section => `
+          ${week.sections.map(s => `
             <section class="block">
-              <div class="block-title ${section.color}">${escapeHtml(section.title)}</div>
-              <div class="section-body">
-                ${section.items.map(renderItem).join("")}
-              </div>
-            </section>
-          `).join("")}
-        </article>
-      `;
+              <div class="block-title ${s.color}">${escapeHtml(s.title)}</div>
+              <div class="section-body">${s.items.map(renderItem).join("")}</div>
+            </section>`).join("")}
+        </article>`;
     }
 
-    function actualizarOpcionesMes() {
-      const opcionesMesSet = new Map();
-
-      allWeeks.forEach(week => {
-        const keyObj = obtenerMesAnioKey(week.fecha);
-        const key = keyObj.year + "-" + keyObj.month;
-        if (!opcionesMesSet.has(key)) opcionesMesSet.set(key, keyObj.label);
+    /* ===== Selector de mes ===== */
+    function llenarMeses() {
+      const meses = new Map();
+      allWeeks.forEach(w => {
+        const k = claveMes(w.fecha);
+        meses.set(`${k.year}-${k.month}`, `${MESES[k.month]} ${k.year}`);
       });
 
-      const opcionesOrdenadas = Array.from(opcionesMesSet.entries())
-        .map(([key, label]) => {
-          const [yearStr, monthStr] = key.split("-");
-          return { key, label, year: +yearStr, month: +monthStr };
-        })
-        .sort((a, b) => (a.year - b.year) || (a.month - b.month));
-
-      monthYearSelect.innerHTML = "";
-
-      const optProxima = document.createElement("option");
-      optProxima.value = "__PROXIMA__";
-      optProxima.textContent = "✅ Siguiente reunión";
-      monthYearSelect.appendChild(optProxima);
-
-      opcionesOrdenadas.forEach(opt => {
-        const option = document.createElement("option");
-        option.value = opt.key;
-        option.textContent = opt.label;
-        monthYearSelect.appendChild(option);
-      });
+      monthSelect.innerHTML = `<option value="__PROXIMA__">✅ Siguiente reunión</option>` +
+        [...meses].map(([value, label]) => `<option value="${value}">${label}</option>`).join("");
     }
 
-    function setMesAProximaReunion() {
-      const hoy = soloFecha(new Date());
-      const proxima = allWeeks.find(w => w.fecha.getTime() >= hoy.getTime()) || allWeeks[0];
-      if (!proxima) return false;
-
-      const keyObj = obtenerMesAnioKey(proxima.fecha);
-      mesAnioActual = { year: keyObj.year, month: keyObj.month };
-      monthYearSelect.value = `${keyObj.year}-${keyObj.month}`;
-      return true;
+    function irAMes(m) {
+      mesActual = m;
+      monthSelect.value = `${m.year}-${m.month}`;
     }
 
-    function filtrarSemanas() {
-      const hoy = soloFecha(new Date());
+    function irAProximaReunion() {
+      const proxima = allWeeks.find(w => w.fecha >= hoy()) || allWeeks[0];
+      if (proxima) irAMes(claveMes(proxima.fecha));
+    }
 
-      let lista = allWeeks.filter(
-        week => mismoMesAnio(week.fecha, mesAnioActual.year, mesAnioActual.month) &&
-        week.fecha.getTime() >= hoy.getTime()
-      );
+    /* ===== Filtrar según mes y vista ===== */
+    function semanasAMostrar() {
+      const h = hoy();
+      const futuras = allWeeks.filter(w => w.fecha >= h);
+      let lista = futuras.filter(w => mismoMes(w.fecha, mesActual));
 
-      if (!lista.length) {
-        const futuras = allWeeks.filter(week => week.fecha.getTime() >= hoy.getTime());
-        if (futuras.length) {
-          const first = futuras[0];
-          const keyObj = obtenerMesAnioKey(first.fecha);
-          mesAnioActual = { year: keyObj.year, month: keyObj.month };
-          monthYearSelect.value = `${keyObj.year}-${keyObj.month}`;
-
-          lista = allWeeks.filter(
-            week => mismoMesAnio(week.fecha, mesAnioActual.year, mesAnioActual.month) &&
-            week.fecha.getTime() >= hoy.getTime()
-          );
-        }
+      // Si el mes elegido ya pasó, saltar al próximo mes con reuniones
+      if (!lista.length && futuras.length) {
+        irAMes(claveMes(futuras[0].fecha));
+        lista = futuras.filter(w => mismoMes(w.fecha, mesActual));
       }
+
+      messageEl.textContent = "";
 
       if (modoVista === "hoy") {
-        const hoyLista = lista.filter(week => esHoyDate(week.fecha));
-        if (hoyLista.length) {
-          lista = hoyLista;
-          viewMessageEl.textContent = "Mostrando el programa de hoy.";
-        } else if (lista.length) {
-          lista = [lista[0]];
-          viewMessageEl.textContent = "Hoy no hay reunión. Se muestra la siguiente reunión de este mes.";
-        } else {
-          viewMessageEl.textContent = "Hoy no hay reunión programada en este mes.";
+        const deHoy = lista.filter(w => esHoy(w.fecha));
+        if (deHoy.length) {
+          messageEl.textContent = "Mostrando el programa de hoy.";
+          return deHoy;
         }
-      } else if (modoVista === "semana") {
-        const semanaFin = new Date(hoy);
-        semanaFin.setDate(hoy.getDate() + 6);
-
-        const semanaLista = lista.filter(week => week.fecha <= semanaFin);
-        if (semanaLista.length) {
-          lista = semanaLista;
-          viewMessageEl.textContent = "Programas de esta semana.";
-        } else {
-          viewMessageEl.textContent = "No hay reuniones esta semana en este mes.";
+        if (lista.length) {
+          messageEl.textContent = "Hoy no hay reunión. Se muestra la siguiente reunión de este mes.";
+          return [lista[0]];
         }
-      } else {
-        viewMessageEl.textContent = "";
+        messageEl.textContent = "Hoy no hay reunión programada en este mes.";
+        return [];
       }
 
-      filteredWeeks = lista.sort((a, b) => a.fecha - b.fecha);
+      if (modoVista === "semana") {
+        const fin = new Date(h);
+        fin.setDate(h.getDate() + 6);
+        const deSemana = lista.filter(w => w.fecha <= fin);
+        if (deSemana.length) {
+          messageEl.textContent = "Programas de esta semana.";
+          return deSemana;
+        }
+        messageEl.textContent = "No hay reuniones esta semana en este mes.";
+      }
+
+      return lista;
     }
 
     function render() {
-      weeksEl.innerHTML = "";
-
       if (!allWeeks.length) {
-        countResumenEl.textContent = "0 programas";
+        countEl.textContent = "0 programas";
         weeksEl.innerHTML = `<p class="empty-msg">No encontré semanas para mostrar.</p>`;
-        loadMoreBtn.style.display = "none";
         return;
       }
 
-      filtrarSemanas();
+      const lista = semanasAMostrar();
 
-      if (!filteredWeeks.length) {
-        countResumenEl.textContent = "0 programas";
+      if (!lista.length) {
+        countEl.textContent = "0 programas";
         weeksEl.innerHTML = `<p class="empty-msg">Sin programas futuros para mostrar.</p>`;
-        loadMoreBtn.style.display = "none";
         return;
       }
 
-      countResumenEl.textContent = filteredWeeks.length === 1
-        ? "1 programa visible"
-        : `${filteredWeeks.length} programas visibles`;
-
-      const visible = filteredWeeks.slice(0, visibleWeeks);
-
-      weeksEl.innerHTML = visible.map((week, index) => renderWeek(week, index === 0)).join("");
-      loadMoreBtn.style.display = visibleWeeks < filteredWeeks.length ? "inline-block" : "none";
+      countEl.textContent = lista.length === 1 ? "1 programa visible" : `${lista.length} programas visibles`;
+      weeksEl.innerHTML = lista.map((w, i) => renderWeek(w, i === 0)).join("");
     }
 
+    /* ===== Cargar Google Sheets ===== */
     async function loadSheet() {
-      countResumenEl.textContent = "Cargando…";
+      countEl.textContent = "Cargando…";
       weeksEl.innerHTML = "";
 
       try {
         const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${GID}&tqx=out:json`;
-        const response = await fetch(url, { cache: "no-store" });
-        const raw = await response.text();
+        const raw = await (await fetch(url, { cache: "no-store" })).text();
 
         const start = raw.indexOf("{");
         const end = raw.lastIndexOf("}");
         if (start === -1 || end === -1) throw new Error("Respuesta inválida de Google Sheets");
 
-        const json = JSON.parse(raw.slice(start, end + 1));
-        const rows = json?.table?.rows || [];
-
+        const rows = JSON.parse(raw.slice(start, end + 1))?.table?.rows || [];
         allWeeks = parseWeeks(rows).sort((a, b) => a.fecha - b.fecha);
 
-        actualizarOpcionesMes();
-        monthYearSelect.value = "__PROXIMA__";
-        setMesAProximaReunion();
+        llenarMeses();
+        irAProximaReunion();
         render();
       } catch (error) {
         console.error(error);
-        countResumenEl.textContent = "Error";
+        countEl.textContent = "Error";
         weeksEl.innerHTML = `<p class="empty-msg">No pude cargar la hoja. Verificá que siga pública y que el ID/GID sean correctos.</p>`;
       }
     }
 
-    monthYearSelect.addEventListener("change", () => {
-      visibleWeeks = INITIAL_WEEKS;
-      if (monthYearSelect.value === "__PROXIMA__") {
-        setMesAProximaReunion();
+    /* ===== Eventos ===== */
+    monthSelect.addEventListener("change", () => {
+      if (monthSelect.value === "__PROXIMA__") {
+        irAProximaReunion();
       } else {
-        const [yStr, mStr] = monthYearSelect.value.split("-");
-        mesAnioActual = { year: +yStr, month: +mStr };
+        const [y, m] = monthSelect.value.split("-");
+        mesActual = { year: +y, month: +m };
       }
       render();
     });
 
     document.querySelectorAll(".view-tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".view-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        modoVista = btn.dataset.view || "mes";
-        visibleWeeks = INITIAL_WEEKS;
+        document.querySelectorAll(".view-tab").forEach(b => b.classList.toggle("active", b === btn));
+        modoVista = btn.dataset.view;
         render();
       });
     });
 
-    document.getElementById("btn-texto-grande").addEventListener("click", (e) => {
-      const active = document.body.classList.toggle("modo-texto-grande");
-      e.currentTarget.classList.toggle("active", active);
-    });
-
-    document.getElementById("btn-alto-contraste").addEventListener("click", (e) => {
-      const active = document.body.classList.toggle("modo-alto-contraste");
-      e.currentTarget.classList.toggle("active", active);
-    });
-
-    loadMoreBtn.addEventListener("click", () => {
-      visibleWeeks += 3;
-      render();
-    });
+    function toggleModo(btnId, clase) {
+      document.getElementById(btnId).addEventListener("click", e => {
+        const activo = document.body.classList.toggle(clase);
+        e.currentTarget.classList.toggle("active", activo);
+      });
+    }
+    toggleModo("btn-texto-grande", "modo-texto-grande");
+    toggleModo("btn-alto-contraste", "modo-alto-contraste");
 
     window.addEventListener("DOMContentLoaded", loadSheet);
   </script>
